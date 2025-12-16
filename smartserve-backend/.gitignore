@@ -1,0 +1,96 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+api-env/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+.env.production
+.env.staging
+.env.development
+
+# Firebase Credentials and Config
+firebase_credentials.json
+serviceAccount*.json
+firebase-adminsdk-*.json
+firebase_config.json
+firebaseConfig.json
+firebase_config.js
+firebaseConfig.js
+
+# API Keys and Secrets
+*secret*
+*token*
+*key*.json
+*credential*
+*private*
+*certificate*
+*.pem
+*.p12
+*.pfx
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# ML Models (if they contain sensitive data)
+*.pt
+*.pth
+*.pkl
+*.pickle
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+tmp/

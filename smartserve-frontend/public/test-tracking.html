@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Location Tracking</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 10px;
+        }
+        button:hover {
+            opacity: 0.9;
+        }
+        .info {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            font-size: 14px;
+            color: #1976d2;
+        }
+        .link-output {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            word-break: break-all;
+            font-family: monospace;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+        .step {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            position: relative;
+        }
+        .step::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Location Tracking Test Page</h1>
+        
+        <div class="section">
+            <h2>📋 Step 1: Get Your Parameters</h2>
+            <div class="step">
+                <strong>Reservation ID:</strong>
+                <input type="text" id="reservationID" placeholder="e.g., 2b04b596-8ff0-4bbf-8639-b286e4321896">
+            </div>
+            <div class="step">
+                <strong>Customer ID:</strong>
+                <input type="text" id="customerID" placeholder="Your Firebase user ID">
+            </div>
+            <div class="step">
+                <strong>Auth Token:</strong>
+                <input type="text" id="token" placeholder="Your Firebase ID token">
+            </div>
+            <button onclick="generateLink()">Generate Tracking Link</button>
+            <div id="linkOutput" class="link-output" style="display: none;"></div>
+        </div>
+        
+        <div class="section">
+            <h2>🎯 Step 2: Test with Mock Location</h2>
+            <div class="step">
+                <strong>Select Test Location:</strong>
+                <select id="testLocation">
+                    <option value="">Choose a test location...</option>
+                    <option value="10.3157,123.8854">Cebu City Center (10.3157, 123.8854)</option>
+                    <option value="10.3200,123.8900">2km away (10.3200, 123.8900)</option>
+                    <option value="10.3500,123.9000">5km away (10.3500, 123.9000)</option>
+                    <option value="10.4000,123.9500">10km away (10.4000, 123.9500)</option>
+                </select>
+            </div>
+            <button onclick="sendTestLocation()">Send Test Location</button>
+            <div id="testResult" class="info" style="display: none;"></div>
+        </div>
+        
+        <div class="section">
+            <h2>👨‍🍳 Step 3: View in Chef Dashboard</h2>
+            <div class="step">Login as a chef at: <strong>/chef-login</strong></div>
+            <div class="step">Go to: <strong>/chef-dashboard</strong></div>
+            <div class="step">Look for the "Customer Tracking" widget at the top</div>
+            <button onclick="window.open('/chef-dashboard', '_blank')">Open Chef Dashboard</button>
+        </div>
+        
+        <div class="section">
+            <h2>📱 Quick Access Links</h2>
+            <div class="step">
+                <a href="/chef-login" target="_blank">Chef Login Page</a>
+            </div>
+            <div class="step">
+                <a href="/chef-dashboard" target="_blank">Chef Dashboard</a>
+            </div>
+            <div class="step">
+                <a href="/track-location.html" target="_blank">Mobile Tracking Page (needs params)</a>
+            </div>
+        </div>
+        
+        <div class="info">
+            <strong>💡 Tips:</strong><br>
+            • Make sure you have a confirmed reservation with pre-orders<br>
+            • The restaurant must have latitude/longitude set in Firebase<br>
+            • You need a valid Firebase authentication token<br>
+            • Backend server must be running on port 5050
+        </div>
+    </div>
+    
+    <script>
+        function generateLink() {
+            const reservationID = document.getElementById('reservationID').value;
+            const customerID = document.getElementById('customerID').value;
+            const token = document.getElementById('token').value;
+            
+            if (!reservationID || !customerID || !token) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            const baseUrl = window.location.origin;
+            const link = `${baseUrl}/track-location.html?reservationID=${reservationID}&customerID=${customerID}&token=${token}`;
+            
+            const output = document.getElementById('linkOutput');
+            output.textContent = link;
+            output.style.display = 'block';
+            
+            // Copy to clipboard
+            navigator.clipboard.writeText(link).then(() => {
+                alert('Link copied to clipboard!');
+            });
+        }
+        
+        async function sendTestLocation() {
+            const reservationID = document.getElementById('reservationID').value;
+            const customerID = document.getElementById('customerID').value;
+            const token = document.getElementById('token').value;
+            const location = document.getElementById('testLocation').value;
+            
+            if (!reservationID || !customerID || !token || !location) {
+                alert('Please fill in all fields and select a test location');
+                return;
+            }
+            
+            const [lat, lon] = location.split(',');
+            
+            try {
+                const response = await fetch('http://127.0.0.1:5050/tracking/location/update', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        reservationID,
+                        customerID,
+                        latitude: parseFloat(lat),
+                        longitude: parseFloat(lon)
+                    })
+                });
+                
+                const data = await response.json();
+                const result = document.getElementById('testResult');
+                
+                if (data.success) {
+                    result.innerHTML = `
+                        <strong>✅ Success!</strong><br>
+                        Distance: ${data.data.distance} km<br>
+                        Status: ${data.data.proximityStatus}<br>
+                        ETA: ${data.data.estimatedArrivalMinutes} minutes<br>
+                        <br>
+                        Now check the Chef Dashboard to see this customer!
+                    `;
+                    result.style.background = '#e8f5e9';
+                    result.style.color = '#2e7d32';
+                } else {
+                    result.innerHTML = `<strong>❌ Error:</strong> ${data.error}`;
+                    result.style.background = '#ffebee';
+                    result.style.color = '#c62828';
+                }
+                result.style.display = 'block';
+            } catch (error) {
+                const result = document.getElementById('testResult');
+                result.innerHTML = `<strong>❌ Error:</strong> ${error.message}`;
+                result.style.background = '#ffebee';
+                result.style.color = '#c62828';
+                result.style.display = 'block';
+            }
+        }
+        
+        // Auto-fill token from localStorage if available
+        window.onload = function() {
+            const token = localStorage.getItem('chefIdToken') || localStorage.getItem('idToken');
+            if (token) {
+                document.getElementById('token').value = token;
+            }
+        };
+    </script>
+</body>
+</html>

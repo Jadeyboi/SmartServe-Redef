@@ -1,0 +1,106 @@
+# Root .gitignore for SmartServe Monorepo
+
+# ===== SENSITIVE FILES - NEVER COMMIT =====
+# Environment variables
+.env
+.env.local
+.env.*.local
+**/.env
+**/.env.local
+
+# API Keys and Config
+smartserve-mobile-v2/config.js
+**/config.js
+!**/config.example.js
+
+# Firebase credentials
+firebase_credentials.json
+**/firebase_credentials.json
+serviceAccount*.json
+firebase-adminsdk-*.json
+**/firebaseConfig.js
+**/firebase_config.js
+
+# API Keys
+*secret*
+*token*
+*key*.json
+*credential*
+*private*
+*certificate*
+*.pem
+*.p12
+*.pfx
+
+# ===== DEPENDENCIES =====
+# Node
+node_modules/
+**/node_modules/
+
+# Python
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+api-env/
+env/
+venv/
+ENV/
+**/.venv/
+
+# ===== BUILD & DIST =====
+dist/
+dist-ssr/
+build/
+*.egg-info/
+.expo/
+web-build/
+
+# ===== LARGE FILES =====
+# ML Models
+*.pt
+*.pth
+*.onnx
+*.h5
+*.pb
+*.model
+*.bin
+**/*.pt
+
+# Videos
+*.mp4
+*.avi
+*.mov
+*.mkv
+**/*.mp4
+
+# ===== IDE & OS =====
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*.swo
+*~
+Thumbs.db
+
+# ===== LOGS =====
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+
+# ===== DATABASE =====
+*.db
+*.sqlite
+*.sqlite3
+
+# ===== UPLOADS =====
+smartserve-backend/uploads/
+
+# ===== TEMP =====
+*.tmp
+*.temp
+temp/
+tmp/
